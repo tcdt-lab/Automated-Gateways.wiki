@@ -18,10 +18,27 @@ An aspect that sets our infrastructure apart is our approach to managing network
 In order to gain more insight about the configuration of he channel you can take a look at our [configtx.yaml](https://github.com/tcdt-lab/Automated-Gateways/blob/main/config/configtx.yaml).
 
 
-## Smart Contracts
+## Smart Contracts Structure
 
-As it was mentioned in architecture part,we have developed two smart contracts. In this section we go through each of these contracts. Smart contracts can be found [here](https://github.com/tcdt-lab/Automated-Gateways/tree/main/smartcontracts).
+As it was mentioned in architecture part,we have developed two smart contracts. In this section we go through each of these contracts. Smart contracts can be found [here](https://github.com/tcdt-lab/Automated-Gateways/tree/main/smartcontracts). 
 
 ### Data Exposure Chaincode
 
+This chaincode is in charge of handeling which method can be exposed and to who it can be exposed. There are two main structures in this smart contract:
+
+1. ExposedMethodAsset -> the asset that keeps information about exposed methods. Exposed methods are ones that  known and registered hyperledger network can invoke through interoperatibility process. This asset contains information like ChannelName,ChaincodeName,MethodName,MethodID. Method ID is the ID thaty we use to retrive the exposed methods information from the ledger.
+2. MethodsOwnerAsset -> it is an asset which connects a network to methods available to it.
+
+There are methods that can make the goals of his chaincode happen:
+
+* ExposeMethod: Here we give the information of he chaincide we want to exposed
+* AssetExists: check if an specific asset is available on server
+* GetMethodAsset:get informationo of a method asset
+* GetMethodsOwnerAsset:get information of method owner asset. by method owner we mean the network that has access to the mehod and can invoke it.
+* AssignMethodToOutsider: opening access for invokation of a method to an outsider netwrok
+* removeAccessToMethod: remove access of the an outsider network 
+* removeOutsiderWholeAccess: eliminate the whole access of a network to the methods. after calling this method, the network cannot invoke any exposed method.
+
 ### Managment Chaincode
+
+Relay Structure
