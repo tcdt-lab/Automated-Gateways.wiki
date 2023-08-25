@@ -52,4 +52,9 @@ This chaincode is in charge of registering and handeling outsider networks. the 
 
 ## Relay Structure
 
-## Metadata
+The relay is divided into two main sections: one tailored to the specific network and another that functions independently of any particular network. These two components each serve distinct purposes.
+
+* The Network Neutral part acts as a bridge between two blockchains, irrespective of their specific types. This component operates independently from the offchain segment and is responsible for initiating and managing the exchange of messages between the two networks, regardless of their individual characteristics. This part employs technologies like sockets and Public Key Infrastructure (PKI) for authentication. It's important to note that this section will be developed using the Go programming language.
+
+* The Network Specific part is where our relay becomes integrated with our specific network. This component is typically built using the Software Development Kits (SDKs) provided by the creators of the respective network. In our project, we'll utilize the Hyperledger SDK to establish a connection between the Network Neutral part and the blockchain.
+ 
