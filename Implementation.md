@@ -40,5 +40,16 @@ There are methods that can make the goals of his chaincode happen:
 * removeOutsiderWholeAccess: eliminate the whole access of a network to the methods. after calling this method, the network cannot invoke any exposed method.
 
 ### Managment Chaincode
+This chaincode is in charge of registering and handeling outsider networks. the information we gathered about an outsider network consist of Username, Password, Name, IP and ID. The methods this smart contarct supports are these:
 
-Relay Structure
+* CreateOutsiderAsset: Creation of managment chaincode
+* OutsiderExists: check if outsider is already existed
+* GetOutsiderAsset: retrive the information of an outsider network
+* UpdateOutsiderAsset:updating the outsider information
+* DeleteOutsiderAsset: removing outsider asset
+* GetLastOutsiderID: get last registered ID. This method helps to generate new IDs.
+
+
+## Relay Structure
+
+## Metadata
