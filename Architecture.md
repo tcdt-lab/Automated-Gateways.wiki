@@ -1,5 +1,5 @@
 
-# Architecture
+
 The architecture we followed is heavily based on the paper [Enabling Enterprise Blockchain Interoperability with Trusted Data Transfer (Industry Track)](https://doi.org/10.1145/3366626.3368129). In this paper authors introduced a system design for blockchain interopertibility. It consists of two major parts : 
 * Relay : Which includes a part utilizing Protocol Buffer for communication and the other part which utilizing SDK provided by blockchain network in order to connect relay to the network.
 * System chain codes : which handle policies of the system.
