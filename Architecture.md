@@ -1,123 +1,58 @@
 
 
-The architecture we followed is heavily based on the paper [Enabling Enterprise Blockchain Interoperability with Trusted Data Transfer (Industry Track)](https://doi.org/10.1145/3366626.3368129). In this paper authors introduced a system design for blockchain interopertibility. It consists of two major parts : 
-* Relay : Which includes a part utilizing Protocol Buffer for communication and the other part which utilizing SDK provided by blockchain network in order to connect relay to the network.
-* System chain codes : which handle policies of the system.
+The architecture we followed is influenced from the paper [Enabling Enterprise Blockchain Interoperability with Trusted Data Transfer (Industry Track)](https://doi.org/10.1145/3366626.3368129), however we changed the proposed architecture to introduced a new solution. In this paper authors introduced a system design for blockchain interopertibility.
 
-In the picture below you can see overall architecture proposed by the authors:
-![arch1](https://github.com/tcdt-lab/Automated-Gateways/assets/83594673/88088655-2db0-4bc1-8c9b-a3e3f4d129e6)
+Here we provide an overview of the key design principles employed in the development of Automated Gateways. It also includes an overview of the overall architecture and various components that are integral to the proposed solution. Additionally, a detailed security overview and process flow are presented to explain the functioning of the solution.
 
-Considering the designed proposed above, we come up with an architecture through which we try to connect two different Hyperledger Fabric networks at the first step and then add Hyperledger Besu to the system. To reach this purpose, we will connect two networks by a component named Relay. Relay  is a component which is aimed to send and receive messages between different networks. It contains two parts.
+# Design Principals
+The Automated Gateways solution is grounded in three fundamental principles, serving as its cornerstone:
+* **Decentralization**: Embracing the core tenet of Web3, our proposed solution prioritizes decentralization to mitigate the risks associated with a single point of failure and the reliance on trusted third parties. By adhering to this principle, the solution facilitates the seamless sharing of data and services across different blockchains.
+* **Transparency**: Given the objective of sharing services and data, transparency is considered crucial. This necessity is rooted in the requirements of trust-building, auditability, accountability, and verifiability. The incorporation of transparency into the interoperability solution is highlighted through the use of smart contracts and on-chain transactions to handle policies.  This guarantees that any changes are recorded in the involved blockchains as immutable transactions.
+* **Self-reliance**: Standalone interoperability solutions introduce added complexity and challenges when adapting to different platforms. Learning and integrating these with various systems requires additional effort. Hence, the proposed smart contract-based gateway emphasizes self-reliance. This involves maximizing the use of technologies already present in the host blockchain platform, minimizing the need for new technologies, decreasing reliance on solutions managed by third-party companies, and mitigating alterations to the platform's architecture.
 
-1. **Network Neutral Part (NN)**: The purpose of this component is to establish a connection between two separate Relays, regardless of the networks they represent. Through this section, the Relays will be interconnected. The development of this Relay section will be based on the gRPC protocol.
+# Architecture
 
-2. **Network Specific Part (NS)**: The information received from the Network Neutral Part will be forwarded by the network-specific section to the respective network using the client SDK. Subsequently, this section will receive the information and transmit it externally utilizing the Network Neutral part of a Relay.
+![Architecture_v3](https://github.com/tcdt-lab/Automated-Gateways/assets/83594673/cb71d011-14a3-4d53-9361-ced9055d1216)
 
-For connecting two different networks, a Relay is dependent on supporting smart contracts. These supporting smart contracts are :
-1. **Data Exposure Contract (DEC)**: determines which data and function method can be exposed to the other networks based on the defined policy (which is defined based on key values structure in the Blockchain dB).
-2. **Management Contract(MC):**  maintains identification and configuration of the other networks , and other contracts use it for communicating with other networks. 
+To align with our design principles, the proposed solution is organized into two key components: Policy Management and Communication Management. As illustrated in Figure above, the Policy Management component operates through a set of smart contracts, referred to as 'policy smart contracts'. They are deployed on the host blockchain to ensure distribution, transparency, and self-reliance. Distribution is ensured by deploying smart contracts across various nodes in the blockchain network. Transparency is achieved through transactions recorded on a shared ledger, and self-reliance is maintained by leveraging existing blockchain systems, rather than developing external services.
 
+The Communication Management component, referred to as the relay, serves as a messenger for transferring data and services between different blockchains using the gRPC protocol. To achieve distribution within a blockchain, a relay must be deployed for each peer-hosting policy smart contract. To streamline the development and enhance adaptability, a relay was developed and released as a library. This allows easy integration into any source code used by blockchain owners, thereby minimizing the time and effort required for implementation. The relay components are divided into two parts. The first part is network-neutral, which means that it is blockchain-agnostic. This part of the relay is designed to operate independently of the host blockchain network type. It manages the communication between blockchains and executes commands received from the user. The second part of the relay is network-specific and is responsible for establishing a connection between the relay and the host blockchain. Network-specific relays utilize features of the host blockchain, including its software development kit (SDK), to create a connection between the host blockchain and other blockchains. In the following sections, we provide a detailed exploration of both Policy Management and Communication Management components (relay).
 
-These supporting smart contracts and The relay module comprising Interoperability Module (IOP). The picture below illustrate a simplified architecture diagram which shows the components and their relations.
+## Policy Management Component
+This section comprises three smart contracts designed to establish accessibility and authorization policies. These three smart contracts include the following.
+* **Accessible Networks Smart Contract**:This smart contract manages the blockchain networks accessible to the host blockchain. It maintains crucial information about these accessible networks, including IP addresses, URLs, network IDs, network names, and the names of managing companies.
+* **Permitted  Networks Smart Contract**:The Permitted Networks Smart Contract is responsible for managing information about blockchains that have been granted access to the host blockchain data or services, allowing them to proceed with requests for desired services and data on the host blockchain. The data maintained by this smart contract for permitted blockchains includes the IP address, URL address, company name, network ID, and network name.
+* **Permitted Methods Smart Contract**: In addition to the Permitted Networks Smart Contract, the Permitted Methods Smart Contract introduces an additional layer of authorization to our system. While the Permitted Networks Smart Contract grants authorization to networks accessing data and services on the source blockchain, the Permitted Methods Smart Contract specifies the precise services and methods within the host blockchain that other networks can invoke and access. This smart contract maintains information about permitted methods through which permitted blockchains can receive service or data. This information includes the permitted method ID, permitted method name, the name of the smart contract where the smart contract is deployed, and the input and output types of the method.
 
+you can see the related codes [here](https://github.com/tcdt-lab/Automated-Gateways/tree/main/smartcontracts).
 
-![Sequence_diagram_koosha_a1 2](https://github.com/tcdt-lab/Automated-Gateways/assets/83594673/ecfb8b04-b345-47ee-9c44-3f8771d77da5)
+## Communication Management Component
+<img width="707" alt="Relay_v2" src="https://github.com/tcdt-lab/Automated-Gateways/assets/83594673/a2b43fec-3a63-4856-a7dd-406e9f056e74">
 
-When other Blockchain networks want to use our approach they need to do these steps:
-* Implement supporting smart contracts based on their blockchain network system considering the model implemented in our architecture
+The Communication component is pivotal for establishing connections between the host and permitted blockchains, enabling the exchange of data and services. As depicted in Figure above, this component includes four main components: a Chain Connector, the network-specific part of the relay, and a Mediator, Message Handler, and Command Line Interface (CLI), which constitute the network-neutral part of the relay. 
 
-* Implementing Network Specific section based on the client SDK of the target blockchain network.
+### Chain Connector
+The first component is the **Chain Connector**, which is responsible for establishing the connection between the relay and host blockchain. This component manages all interactions between the relay and host blockchain, including interactions with policy smart contracts, data retrieval, and service invocation on the host blockchain. Distinct Chain Connectors must be implemented to support various host blockchain network types. The implementation of each Chain Connector is based on the software development kits provided by the creators of the respective host blockchain. This component is implemented in [relay/internal/onchain](https://github.com/tcdt-lab/Automated-Gateways/tree/main/relay/internal/onchain).
 
-# Real-Life Scenarios
+## Mediator
+This component primarily focuses on connecting different elements of the relay. All requests for sending or receiving data or services are routed through the Mediator component, and the corresponding responses are sent back to the Mediator.For example, when a command is initiated from the Command Line Interface (CLI), it passes through the Mediator to interact with the host blockchain. Additionally, this component offers APIs to users, enabling them to utilize relay services. Users can leverage these APIs to initiate the interoperability process and send or receive data from the host or accessible blockchains. This component is implemented [here](https://github.com/tcdt-lab/Automated-Gateways/tree/main/relay/mediator).
 
-This section  aims to present user stories and potential scenarios for our system. In order to gain a deeper understanding of these scenarios, I will provide a concrete real-life example. The example discussed in this document revolves around an art shop application, which serves as a platform for a gallery named  Summer Gallery to sell its art pieces. Due to the booming business of Summer Gallery, Winter Gallery decides to sell its own assets using the website Summer Gallery is using . Each gallery utilizes a hyperledger platform to store information pertaining to their digital artworks. These digital art pieces are characterized by attributes such as size, URL, title, and more, all of which are recorded within the hyperledger-based platform along with the owner's information. Our aim is to facilitate connectivity between the hyperledger platforms of different galleries through interoperability solutions. This will enable the sale of art items and facilitate the transfer of ownership across the galleries. In the next section the example will be explained in more detail.
+## Message Handler
+component serves as the hub for all communication between the host blockchain and accessible blockchains. We opted for gRPC as our connection protocol, given its advantages such as a simple and well-defined interface, seamless integration with the cloud ecosystem, and support for multiple programming languages. This component consists of two parts: the gRPC server, responsible for authentication and receiving requests, and the gRPC client, tasked with sending requests to the accessible blockchain. You can see this component [here](https://github.com/tcdt-lab/Automated-Gateways/tree/main/relay/internal/offchain).
 
-## Example Explanation
-In our example, which will be our basis for defining the scenario we have 3 main entities:
-Gallery : In our example, a gallery is an establishment that houses various artistic assets. These assets encompass details regarding the attributes of each piece and its respective owner. All the information pertaining to a gallery's assets is stored within the hyperledger fabric exclusive to that gallery. In this particular instance, we will be dealing with two galleries: Winter Gallery and Summer Gallery. Each of these galleries will possess its own dedicated hyperledger fabric, specifically tailored to preserve the information regarding the assets within that gallery.
+## Command Line Interface (CLI)
+<img width="1075" alt="CLI-FSM_v3" src="https://github.com/tcdt-lab/Automated-Gateways/assets/83594673/f8ebe4b2-fc24-497b-aedb-e96b62e6d189">
 
-* Art shop website : The website of the art shop offers customers the opportunity to purchase assets from the gallery. This art shop is linked to the Summer Gallery via an SDK. Additionally, the website obtains access to information from the Winter Gallery through the IOP (Interoperability Platform). The development of this platform is part of the internship project.
+ The final component is the Command Line Interface (CLI), designed to offer owners of the host blockchain a user-friendly way to interact with the interoperability platform without requiring coding skills. Through the CLI, blockchain owners can manage information about shared services and data, oversee accessible and permitted networks, and administer authorization policies. Moreover, they can invoke services that are accessible to the host blockchain. As illustrated in Figure above, once the CLI is initiated, the user can choose to interact with either the host blockchain or an accessible blockchain external to the host infrastructure. If the user intends to engage with an externally accessible blockchain, they should initially select the desired accessible network from the available options in the accessible list. Subsequently, they can interact with the chosen network by listing the information of the host blockchain stored on the accessible blockchain, obtaining a list of accessible methods, or invoking accessible methods to receive data or services. Moreover, users can interact with the host blockchain through the CLI for policy management. The user is required to first select the policy smart contract they wish to work with, after which they can create, retrieve, remove, or update entities of the smart contract. At each state, the user is presented with a list of options, allowing them to provide input or receive the appropriate output. Additionally, they have the option to return to their previous state. The CLI codes can be found [here](https://github.com/tcdt-lab/Automated-Gateways/tree/main/relay/iop_cli).
 
-* End users : These individuals are regular users of the website who can make purchases of assets. When they buy an asset through the website, their name will be recorded as the owner in the asset entity information on the Hyperledger platform.
+# Security Overview
 
-* IOP : Interoperability platform is the entity that connects hyperledger networks to each other. So far, our architecture for IOP is based on the relay modules in each network. Therefore when a network sends requests to IOP it does not do the authentication.
+To enable the secure exchange of data and services, it is necessary to design an approach that ensures the security and confidentiality of interactions, both between two relays and between the relay and the host blockchain.
 
-![unnamed](https://github.com/tcdt-lab/Automated-Gateways/assets/83594673/f5eb1716-cc37-4a8a-885b-893563248958)
+To establish a secure flow of data between two relays, we implemented certificate-based authentication. Certificate-based authentication is a process wherein a digital certificate is employed to verify the identity of a user, device, or system. In this context, the owner of a blockchain generates certificates for its relay server and issues certificates for the relay clients of blockchains seeking to connect to the host blockchain (permitted blockchain). The host blockchain owner can utilize its own certificate authority or any valid certificate authority of its choice. After registering an external blockchain as a permitted blockchain, the blockchain owner should provide the permitted blockchain owner with a client certificate. The permitted blockchain owner can then introduce this certificate to the relay through relay configuration. This certificate plays a crucial role in the authentication process, as described in Algorithm below, which is applied to all the requests received by the gRPC server.
 
-## Scenarios
-In this section we will discuss four different scenarios as real life examples:
+![Screenshot from 2024-01-16 17-26-19](https://github.com/tcdt-lab/Automated-Gateways/assets/83594673/dd935323-fd5f-4694-97e5-50156d681c90)
 
-* Create an Asset : Using the admin web panel of the art shop website, a gallery owner can create new assets. 
-* Query All Assets : In this situation, the art shop website wants to display a complete list of all the things it has to offer to its users. So, it looks up and gathers information about all the items stored in the hyperledger fabrics.
-* Purchase an Asset : this scenario explains the steps that an end user should take in order to purchase an asset.
-* Remove an Asset : Again through using admin web panel, the gallery owner will remove an asset from his/her gallery 
+As depicted in Algorithm above, the authentication process between two relays initiates by extracting the common name, denoting the URL for which the certificate is issued, from the certificate data of the relay of a permitted blockchain. Then, a verification, in the host blockchain, is conducted against the Permitted Networks Management Contract to check whether this URL is registered. If the URL is registered as a permitted network, the request proceeds for further processing; otherwise, an error is returned.
 
-### Create an Asset
-In this scenario an asset is created by gallery owners. We assume that the Art shop gallery gives gallery owners a panel through which they can create their assets and save it on the hyperledger fabric. In this scenario the owner of Winter Gallery will create a new asset:
-
-1. Gallery owner creates  an asset through the art shop website. 
-2. Website sends the request to the Summer Gallery.
-3. Summer Gallery checks the credentials and destination.
-4. Summer Gallery sends the request to the IOP.
-5. IOP check the destination
-6. IOP sends the request to the Winter Gallery
-7. Winter Gallery checks the authentication and access level
-8. Winter gallery creates a new asset and returns the result to IOP
-9. IOP returns the result to the Summer Gallery
-10. Summer Gallery returns the result to the Website
-11. The Website returns the final result to the end user
-
-
-![unnamed (1)](https://github.com/tcdt-lab/Automated-Gateways/assets/83594673/de86bf7c-34f2-412d-b9bd-c37f64d1a602)
-
-
-In case of error, Winter gallery returns the error as response and it will not create an asset.
-
-### Query All Assets
-This scenario involves two situations. The first situation occurs when both networks grant the website access to their information. The second situation occurs when neither network allows the website to access their information. By considering these two scenarios, we can understand the outcomes that occur when one network permits access while the other does not. The steps for this scenario are as follows:
-
-1. User sends a request to the website to see all the assets
-2. Art shop website sends a request to the Summer Gallery network.
-3. Summer Gallery authenticates the sender and checks the permission of the website for access
-4. Summer gallery checks the availability of its own data. 
-5. Summer gallery extracts the info and send request for Winter Gallery’s info to the IOP
-6. IOP sends the request to the Winter Gallery, after checking the destination
-7. Winter Gallery checks the access level of the sender after authenticating the sender
-8. Winter gallery checks the destination.
-9. Winter galley send the information back to the IOP
-10. IOP send the information back to the Summer Gallery
-11. Summer Gallery adds the information received from the IOP with its own assets and return the final results to the website
-
-### Purchase an Asset
-In this scenario a user wants to purchase an asset from the Winter Gallery.  Here are the steps : 
-
-1. The user selects the asset and pays for it.
-2. Website saves the transaction info and sends a request to the Summer Gallery for a transaction on hyperledger (which change the owner of the asset on the Winter Gallery )
-3. Summer Gallery checks the authentication and authorization. Then, sends request to the IOP
-4. IOP checks the destination address and sends it to the Winter Gallery
-5. Winter Gallery check the credentials and access level 
-6. Winter Gallery checks the destination
-7. Winter Gallery runs a transaction to change the owner of the purchased asset.
-8. Winter Gallery returns the result to the IOP
-9. IOP returns the result to the summer gallery
-10. Summer Gallery returns info to the website
-11. The website returns info to the end user.
-
-### Remove an Asset 
-In this scenario the admin of the Winter Gallery wants to remove an asset using the admin panel of the art shop website. The steps are:
-
-1. Gallery owner removes an asset through the art shop website. 
-2. Website sends the request to the Summer Gallery.
-3. Summer Gallery checks for authentication and authorization, then checks the  destination.
-4. Summer Gallery sends the request to the IOP.
-5. IOP checks the destination
-6. IOP sends the request to the Winter Gallery
-7. Winter Gallery checks the destination and access level
-8. Winter gallery removes an asset and returns the result to IOP
-9. IOP returns the result to the Summer Gallery
-10. Summer Gallery returns the result to the Website
-11. The Website returns the final result to the end user
-
-
-
-
+To ensure secure data transfer between the relay and the host blockchain, the relay adheres to the protocol established by the respective blockchain network. As an illustration, Hyperledger Fabric employs certificate-based authentication \cite{hlfapp}, and our connection security aligns with this established protocol to connect relay to the Hyperledger Fabric blockchain network.
