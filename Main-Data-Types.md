@@ -18,7 +18,7 @@ PermittedNetworkInfo is the entity we use to  handle the the netwroks that have 
 * PermittedNetworkId: the Id of permitted network on the host blockchain
 
 ## AccessibleNetworkInfo
-* * NetworkName: the name of the network
+* NetworkName: the name of the network
 * IP: the IP address of network
 * ADDRESS: address of the network. 
 * CompanyName: name of the company owns the network
