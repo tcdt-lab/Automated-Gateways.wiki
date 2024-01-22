@@ -19,6 +19,11 @@ the client part handles sending messages from the host blockchain to outsiders a
 * InvokeAccessibleMethod: invoking an available service on the outsider blockchain
 
 # Mediator
+## Interfaces
+## Factory Design Pattern
+## Classes
 
+# Chain Connector
+# CLI
 
 
