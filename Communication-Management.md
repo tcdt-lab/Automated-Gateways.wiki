@@ -35,8 +35,16 @@ In this library we utilised this pattern for making code extendable in case of s
 For each blockchain that the library supports, there should be an implementation of interfaces mentioned in previous section as it has been done in regard with hyperledger fabric ([here](https://github.com/tcdt-lab/Automated-Gateways/tree/main/relay/mediator/hlf_mediator)).
 Then for creation of a mediator entity, the [MediatorFactory](https://github.com/tcdt-lab/Automated-Gateways/blob/main/relay/mediator/MediatorFactory.go) will return the proper implementation of the interface. All the mediators should be created through MediatorFactory for a proper usage in the code.
 
-## Classes
-
+## Files 
+The go files in mediators are consist of:
+* MediatorFactory: This file is in charge of handling factory design pattern and generating the proper instance of mediator(based on the blockchain type).
+* IopMediator: This class is mainly used by CLI and Message Handler components. It is in charge of policy management and calling services both on the host blockchain and destination blockchain.
+* interfaces/IAccessibleNetworkMediator: an interface for managing accessible networks.
+* interfaces/IPermittedNetworkMediator: an interface for managing permitted networks.
+* interfaces/IPermittedMethodMediator: an interface for managing permitted methods.
+* hlf_mediator/HlfAccessibleNetworkMediator: an implementation of IAccessibleNetworkMediator for Hyperledger fabric. It connects the mediator to Hyperledger fabric specific chain connector.
+* hlf_mediator/HlfPermittedNetworkMediator: an implementation of IPermittedNetworkMediator for Hyperledger fabric. It connects the mediator to Hyperledger fabric specific chain connector.
+* hlf_mediator/HlfPermittedMethodsMediator: an implementation of IPermittedMethodMediator for Hyperledger fabric. It connects the mediator to Hyperledger fabric specific chain connector.
 # Chain Connector
 # CLI
 
