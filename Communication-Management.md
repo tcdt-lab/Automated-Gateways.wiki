@@ -19,8 +19,22 @@ the client part handles sending messages from the host blockchain to outsiders a
 * InvokeAccessibleMethod: invoking an available service on the outsider blockchain
 
 # Mediator
+[The Mediator component](https://github.com/tcdt-lab/Automated-Gateways/tree/main/relay/mediator) plays a crucial role in linking various relay components together. It facilitates connection to the blockchain network, enables the sending and receiving of data and services to external blockchains, and allows the management of permitted/accessible networks and methods.
 ## Interfaces
+
+Three main [interfaces](https://github.com/tcdt-lab/Automated-Gateways/tree/main/relay/mediator/interfaces) are written for the implementation of each new blockchain network that this library can manage. These interfaces form the foundation for implementing the factory design pattern.
+These interfaces are:
+* IAccessibleNetworkMediator
+* IPermittedNetworkMediator
+* IPermittedMethodMediator
+
 ## Factory Design Pattern
+Factory design pattern is one of the most useful design patterns in software engineering with purpose of promoting loose coupling and flexibility in the code. for more information about this pastern you can see [this link](https://medium.com/@swabhavtechlabs/implementing-the-factory-design-pattern-in-golang-a-comprehensive-guide-36d351b53e3a). 
+In this library we utilised this pattern for making code extendable in case of supporting new blockchains in addition to one is supported currently.
+
+For each blockchain that the library supports, there should be an implementation of interfaces mentioned in previous section as it has been done in regard with hyperledger fabric ([here](https://github.com/tcdt-lab/Automated-Gateways/tree/main/relay/mediator/hlf_mediator)).
+Then for creation of a mediator entity, the [MediatorFactory](https://github.com/tcdt-lab/Automated-Gateways/blob/main/relay/mediator/MediatorFactory.go) will return the proper implementation of the interface. All the mediators should be created through MediatorFactory for a proper usage in the code.
+
 ## Classes
 
 # Chain Connector
