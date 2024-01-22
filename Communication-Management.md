@@ -45,7 +45,9 @@ The go files in mediators are consist of:
 * hlf_mediator/HlfAccessibleNetworkMediator: an implementation of IAccessibleNetworkMediator for Hyperledger fabric. It connects the mediator to Hyperledger fabric specific chain connector.
 * hlf_mediator/HlfPermittedNetworkMediator: an implementation of IPermittedNetworkMediator for Hyperledger fabric. It connects the mediator to Hyperledger fabric specific chain connector.
 * hlf_mediator/HlfPermittedMethodsMediator: an implementation of IPermittedMethodMediator for Hyperledger fabric. It connects the mediator to Hyperledger fabric specific chain connector.
+
 # Chain Connector
+
 # CLI
 
 
