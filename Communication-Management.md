@@ -47,6 +47,12 @@ The go files in mediators are consist of:
 * hlf_mediator/HlfPermittedMethodsMediator: an implementation of IPermittedMethodMediator for Hyperledger fabric. It connects the mediator to Hyperledger fabric specific chain connector.
 
 # Chain Connector
+[This section](https://github.com/tcdt-lab/Automated-Gateways/tree/main/relay/internal/onchain) is in charge of connecting relay to the blockchain. In this section, there is a dedicated file for each policy smart contract that serves as a direct connection to the respective smart contract. Thus we have these files:
+* accessible_network_handler/HlfAccessibleNetwrokImpl: this file connect the library to the smart contract that manages Accessible Networks.
+* permitted_network_handler/HlfPermittedNetworkImpl:  this file connect the library to the smart contract that manages Permitted Networks.
+* permitted_method_handler/HlfPermittedMethodImpl:  this file connect the library to the smart contract that manages Permitted Methods.
+
+For each network our library supports there should be a chain connector file responsible for connecting library to smart contract policies. The implementation of each file should be based on the tutorials provided by the network creators (For hyperledger fabric please look at [this](https://github.com/hyperledger/fabric-samples/tree/main)). 
 
 # CLI
 
