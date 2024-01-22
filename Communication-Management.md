@@ -10,6 +10,15 @@ Our server handles incoming messages from other blockchains. Upon receiving a me
 The methods that we have for the server are:
 * GetPermittedNetworkInfo: It retrieves the details of a permissioned network based on its address. In practical situations, a client needs to provide its own address to the server to obtain its information, particularly its unique identifier(id) on the host blockchain. The received identifier is essential for subsequent interactions with the host blockchain.
 * GetPermittedMethodsList: Taking an ID as input, this method will provide a list of methods that are accessible to a client.
+* InvokePermittedMethod: it receives service calling from the outsider blockchains and return and returns the response tot them.
+* StartServer: it starts the server based on the configuration determined in the  file (a sample of a config file can be seen [here](https://github.com/tcdt-lab/Automated-Gateways/blob/main/relay/cmd/config.yaml)).
+
+the client part handles sending messages from the host blockchain to outsiders and getting response. It contains these methods:
+* GetNetworkInformation: getting the information of the host blockchain stored on the outsider blockchain.
+* GetAccessibleMethodsList: getting the list of the methods host blockchain has access to.
+* InvokeAccessibleMethod: invoking an available service on the outsider blockchain
+
+# Mediator
 
 
 
