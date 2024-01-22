@@ -55,5 +55,19 @@ The go files in mediators are consist of:
 For each network our library supports there should be a chain connector file responsible for connecting library to smart contract policies. The implementation of each file should be based on the tutorials provided by the network creators (For hyperledger fabric please look at [this](https://github.com/hyperledger/fabric-samples/tree/main)). 
 
 # CLI
+![Screenshot from 2024-01-22 17-16-38](https://github.com/tcdt-lab/Automated-Gateways/assets/83594673/826053d4-9d23-4828-9916-2b26386b3c50)
+[The Command Line Interface](https://github.com/tcdt-lab/Automated-Gateways/tree/main/relay/iop_cli) component is in charge of creating a channel between server admin and interoperability modules, which A schematic view of its navigation map is shown above. Through this channel server admin can handle the policies and  calling services on  other blockchains. 
+The design and implementation of this is based on a [Finite-state machine](https://en.wikipedia.org/wiki/Finite-state_machine).
+This component consist of these files:
 
+* CliFsmHandler: This file contains implementation of Finit-State Machine. 
+* CliAccessibleNetworkHandler: This file contains action functions of the states related to managing Accessible Networks.
+* CliPermittedMethodHandler: This file contains action functions of the states related to managing Permitted Networks
+* CliPermittedNetworkHandler: This file contains action functions of the states related to managing Permitted Networks.
+* CliIopHandler: This file contains action functions of the states related to managing Interoperability interactions like calling services on other blockchain, etc.
+
+All action functions show proper options to the user and based on the user selection they call respective method on mediator component.
+A schematic of FSM on which this component is design is illustrated below:
+
+![CLI-FSM (1)](https://github.com/tcdt-lab/Automated-Gateways/assets/83594673/7cca1097-74e7-4281-bfe8-cc8bf412d96a)
 
