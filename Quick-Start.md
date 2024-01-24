@@ -103,4 +103,7 @@ you would be able to see the CLI, and the output would be like image below:
 ![Screenshot from 2024-01-24 16-24-44](https://github.com/tcdt-lab/Automated-Gateways/assets/83594673/c37c9374-9bc0-491b-94a3-69119b48495e)
 
 ## Configuring the yaml File
-## Running the Code
+The config file has two main sections, one for configuration needed for gRPC server and client (as they are dependent on certificate-based authentication). The next section is the configuration needed to connect a library tot he host blockchain network.
+
+### gRPC Configs
+ 
