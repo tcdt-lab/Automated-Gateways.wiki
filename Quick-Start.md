@@ -106,4 +106,26 @@ you would be able to see the CLI, and the output would be like image below:
 The config file has two main sections, one for configuration needed for gRPC server and client (as they are dependent on certificate-based authentication). The next section is the configuration needed to connect a library tot he host blockchain network.
 
 ### gRPC Configs
- 
+The first configuration needed for gRPC connection is the root certificate of CA which can be configured like below:
+```
+#CERTIFICATE AUTHORITY (FOR gRPC SERVER)
+ca:
+  # The path to the certificate authority
+  cert_path: /home/koosha/Desktop/Automated-Gateways/relay/certs/ca-cert.pem 
+```
+
+the second needed part of configuration is for gRPC server. It contains items like:
+* the address of issued certificate for server
+* the address of private key issued for the server
+* the port on which server will be run
+here is an example of the configuration:
+```
+#SERVER CONFIGURATION
+server:
+  # The port on which the server is listening
+  port: 50051
+  # Server certificate
+  cert_path: /home/koosha/Desktop/Automated-Gateways/relay/certs/server-cert.pem
+  # Server private key
+  key_path: /home/koosha/Desktop/Automated-Gateways/relay/certs/server-key.pem
+```
