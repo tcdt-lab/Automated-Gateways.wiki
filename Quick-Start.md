@@ -17,32 +17,90 @@ The chaincodes for hyperledger fabric are located in the smartcontracts folder. 
 The related file located in the smartcontracts folder with the name permitted-network-management-contarct. 
 for  installing on test net you can run the command below in test-network folder in [fabric samples.](https://github.com/hyperledger/fabric-samples/tree/main/test-network).
 
-`./network.sh deployCC -ccn permitted_net[chaincode-name] -ccp [your-address]/Automated-Gateways/smartcontracts/permitted-network-management-contarct -ccl go -ccs 1`
+```
+./network.sh deployCC -ccn permitted_net[chaincode-name] -ccp [your-address]/Automated-Gateways/smartcontracts/permitted-network-management-contarct -ccl go -ccs 1
+```
 
 after installing the smart contract just run the InitLedger method with this command:
-`peer chaincode invoke -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com --tls --cafile "${PWD}/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/tlscacerts/tlsca.example.com-cert.pem" -C [channel_name] -n [chaincode_name] --peerAddresses localhost:7051 --tlsRootCertFiles "${PWD}/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/ca.crt" --peerAddresses localhost:9051 --tlsRootCertFiles "${PWD}/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/ca.crt" -c '{"function":"InitLedger","Args":[]}'`
+```
+peer chaincode invoke -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com --tls --cafile "${PWD}/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/tlscacerts/tlsca.example.com-cert.pem" -C [channel_name] -n [chaincode_name] --peerAddresses localhost:7051 --tlsRootCertFiles "${PWD}/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/ca.crt" --peerAddresses localhost:9051 --tlsRootCertFiles "${PWD}/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/ca.crt" -c '{"function":"InitLedger","Args":[]}'
+```
 
 ## Installing Permitted Methods Management Chaincode
 The related file located in the smartcontracts folder with the name permitted_methods_contract. 
 for  installing on test net you can run the command below in test-network folder in [fabric samples.](https://github.com/hyperledger/fabric-samples/tree/main/test-network).
 
-`./network.sh deployCC -ccn [chaincode-name] -ccp [your-address]/Automated-Gateways/smartcontracts/permitted_methods_contract -ccl go -ccs 1`
+```
+./network.sh deployCC -ccn [chaincode-name] -ccp [your-address]/Automated-Gateways/smartcontracts/permitted_methods_contract -ccl go -ccs 1
+```
 
 after installing the smart contract just run the InitLedger method with this command:
-`peer chaincode invoke -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com --tls --cafile "${PWD}/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/tlscacerts/tlsca.example.com-cert.pem" -C [channel_name] -n [chaincode_name] --peerAddresses localhost:7051 --tlsRootCertFiles "${PWD}/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/ca.crt" --peerAddresses localhost:9051 --tlsRootCertFiles "${PWD}/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/ca.crt" -c '{"function":"InitLedger","Args":[]}'`
+```
+peer chaincode invoke -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com --tls --cafile "${PWD}/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/tlscacerts/tlsca.example.com-cert.pem" -C [channel_name] -n [chaincode_name] --peerAddresses localhost:7051 --tlsRootCertFiles "${PWD}/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/ca.crt" --peerAddresses localhost:9051 --tlsRootCertFiles "${PWD}/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/ca.crt" -c '{"function":"InitLedger","Args":[]}'
+```
 
 ## Installing Accessible Netwrok Managment Chaincode
 accessible-netwrok-managment-contract 
 The related file located in the smartcontracts folder with the name permitted_methods_contract. 
 for  installing on test net you can run the command below in test-network folder in [fabric samples.](https://github.com/hyperledger/fabric-samples/tree/main/test-network).
 
-`./network.sh deployCC -ccn [chaincode-name] -ccp [your-address]/Automated-Gateways/smartcontracts/accessible-netwrok-managment-contract -ccl go -ccs 1`
+```
+./network.sh deployCC -ccn [chaincode-name] -ccp [your-address]/Automated-Gateways/smartcontracts/accessible-netwrok-managment-contract -ccl go -ccs 1
+```
 
 after installing the smart contract just run the InitLedger method with this command:
-`peer chaincode invoke -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com --tls --cafile "${PWD}/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/tlscacerts/tlsca.example.com-cert.pem" -C [channel_name] -n [chaincode_name] --peerAddresses localhost:7051 --tlsRootCertFiles "${PWD}/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/ca.crt" --peerAddresses localhost:9051 --tlsRootCertFiles "${PWD}/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/ca.crt" -c '{"function":"InitLedger","Args":[]}'`
+```
+peer chaincode invoke -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com --tls --cafile "${PWD}/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/tlscacerts/tlsca.example.com-cert.pem" -C [channel_name] -n [chaincode_name] --peerAddresses localhost:7051 --tlsRootCertFiles "${PWD}/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/ca.crt" --peerAddresses localhost:9051 --tlsRootCertFiles "${PWD}/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/ca.crt" -c '{"function":"InitLedger","Args":[]}'
+```
 
 ## Installing on Production Level Hyperledger Fabric
 For installing the smart contracts on production-level Hyperledger Fabric follow [this](https://hyperledger-fabric.readthedocs.io/en/latest/deploy_chaincode.html) .
 # Adding Library to a Project
+First step is to create a go project. 
+Go to your desired folder(let's call it mymodule) and run this command:
+```
+go mod init mymodule
+```
+this command will create a go module for you and the outout is a go.mod file, in which you can add your project dependencies.(more info about go.mod [here](https://go.dev/doc/modules/gomod-ref)).
+
+In order to get the Automated-Gateway module run, add the requirement below to your go mod file.
+
+```
+require github.com/tcdt-lab/Automated-Gateways/relay v1.0.8
+```
+
+Thereafter, create your main.go file. Copy and paste the codes below:
+
+``` 
+package main
+import (
+        "github.com/tcdt-lab/Automated-Gateways/relay/configs"
+
+	"github.com/tcdt-lab/Automated-Gateways/relay/starter")
+
+func main() {
+
+	configs.YamlAddress = "[YAML_FILE_ADDRESS]/config.yaml"
+	starter.StartIop()
+
+}
+```
+
+Then run these commands:
+```
+go get .
+
+go mod tidy
+```
+Download the sample yaml file and change it based on your system from [here ](https://github.com/tcdt-lab/Automated-Gateways/blob/main/relay/cmd/config.yaml), change the address for yaml in the code.
+and finally by running :
+```
+go run yourfilename.go
+```
+you would be able to see the CLI, and the output would be like image below:
+
+
+![Screenshot from 2024-01-24 16-24-44](https://github.com/tcdt-lab/Automated-Gateways/assets/83594673/c37c9374-9bc0-491b-94a3-69119b48495e)
+
 ## Configuring the yaml File
 ## Running the Code
