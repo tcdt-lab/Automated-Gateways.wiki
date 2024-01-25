@@ -162,3 +162,5 @@ platform:
     permitted_method_chaincode_name : permitted_method
 
 ```
+
+finally [here](https://github.com/tcdt-lab/Automated-Gateways/blob/main/relay/cmd/config.yaml) is a sample of the complete config file.
