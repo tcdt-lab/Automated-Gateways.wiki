@@ -118,6 +118,7 @@ the second needed part of configuration is for gRPC server. It contains items li
 * the address of issued certificate for server
 * the address of private key issued for the server
 * the port on which server will be run
+
 here is an example of the configuration:
 ```
 #SERVER CONFIGURATION
@@ -128,4 +129,36 @@ server:
   cert_path: /home/koosha/Desktop/Automated-Gateways/relay/certs/server-cert.pem
   # Server private key
   key_path: /home/koosha/Desktop/Automated-Gateways/relay/certs/server-key.pem
+```
+
+The last part is the configuration needed for connecting the library to the host blockchain. For each blockchain a different set of configuration is needed. As  currently we just support hyperledger fabric, here is the configuration needed for connecting the library to it:
+
+* a name for the platform we want to connect to.
+* msp id (more info about mspID [here](https://hyperledger-fabric.readthedocs.io/en/latest/msp.html))
+* certificate issued for the user
+* private key issued for a user
+* tls root certificate
+* peer endpoint address
+* gateway address
+* name of the channels policy chaincodes are installed on
+* name of the policy chaincodes (some may change the name during installation)
+
+here is a sample of configuration needed for the blockchian connection:
+```
+platform:
+  hyperledger:
+    name: Local_HyperledgerFabric_2.5.3
+    msp_id: Org1MSP
+    cert_path: /home/koosha/Desktop/Automated-Gateways/relay/internal/onchain/chain_certs/user_cert.pem
+    key_path: /home/koosha/Desktop/Automated-Gateways/relay/internal/onchain/chain_certs/user_key.pem
+    tls_cert_path: /home/koosha/Desktop/Automated-Gateways/relay/internal/onchain/chain_certs/ca.crt
+    peer_endpoint: localhost:7051
+    gateway_peer: peer0.org1.example.com
+    accessible_network_channel_name : mychannel
+    accessible_network_chaincode_name : accessible_net
+    permitted_network_channel_name : mychannel
+    permitted_network_chaincode_name : permitted_net
+    permitted_method_channel_name : mychannel
+    permitted_method_chaincode_name : permitted_method
+
 ```
