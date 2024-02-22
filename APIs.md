@@ -1,1 +1,155 @@
 In this document you can see how to use the APIs provided by this library.
+
+# Using APIs
+
+The Automated Gateways library APIs empower users to engage with the [policy management components](https://github.com/tcdt-lab/Automated-Gateways/wiki/Architecture#policy-management-component) and trigger services on alternate blockchains via authorized methods on smart contracts deployed elsewhere. To utilize these APIs, the initial requirement entails obtaining the appropriate Mediator. This is achievable by acquiring it through the factory design pattern. Once the suitable Mediator is obtained, users can interact with the policy management smart contracts, however for interacting with other blockchains and invoke services on them there would be a different approach.
+
+# Interacting with Policy Management Smart Contracts
+## Getting Mediators from Factory
+
+1. First Step is to setup the config file ([configuration](https://github.com/tcdt-lab/Automated-Gateways/wiki/Quick-Start#configuration-yaml-file)).
+
+2. Second, You need to import Mediator:
+```
+import	"github.com/tcdt-lab/Automated-Gateways/relay/mediator"
+```
+3. Now you need to create a Mediator.Factory
+
+```
+var mediatorFactory mediator.MediatorFactory
+```
+
+4. Using the mediator factory, one can get access to the proper mediator  based on the needs.
+```
+//Mediator for interacting with PermittedNetwork Smart Contract
+permittedNetwork, err := mediatorFactory.CreatePermittedNetworkMediator(mediator.HYPERLEDGER_FABRIC_NETWROK_TYPE)
+
+//Mediator for interacting with AccessibleNetwork Smart Contract
+accessibleNetwrokMediator, err := mediatorFactory.CreateAccessibleNetworkMediator(mediator.HYPERLEDGER_FABRIC_NETWROK_TYPE)
+
+//Mediator for interacting with permittedMethods Smart Contract
+permittedMethodsMediator, err := mediatorFactory.CreatePermittedMethodsMediator(mediator.HYPERLEDGER_FABRIC_NETWROK_TYPE)
+```
+5. After getting the proper mediator, One can get access to the methods each of these mediators provide.
+
+## Permitted Network Mediator
+The methods developed for this mediator are:
+
+* CreatePermittedNetwork
+
+| Input    | Desc |
+| -------- | ------- |
+| networkName  | Name of the Network    |
+| IP | the IP of the permitted network     |
+| address    | the URL of the permitted network. The permitted network will be authenticated with this URL, thus it should match the host name of the certificate  permitted network uses to connect to the gRPC server   |
+| companyName    | name of the  company  owning the permitted network |
+
+* RemovePermittedNetwork
+
+| Input    | Desc |
+| -------- | ------- |
+| id  | id of the targeted network    |
+
+* UpdatePermittedNetwork
+
+| Input    | Desc |
+| -------- | ------- |
+| id  | id of the network we want to update   |
+| networkName  | Name of the Network    |
+| IP | the IP of the permitted network     |
+| address    | the URL of the permitted network. The permitted network will be authenticated with this URL, thus it should match the host name of the certificate  permitted network uses to connect to the gRPC server   |
+| companyName    | name of the  company  owning the permitted network |
+
+* GetPermittedNetwork
+
+| Input    | Desc |
+| -------- | ------- |
+| id  | id of the network we want to query   |
+
+* GetAllPermittedNetworksByAddress
+
+| Input    | Desc |
+| -------- | ------- |
+| address  | address of the network we want to query   |
+
+* GetPermittedNetworkByIndexAndAddress
+In case of having multiple permitted network registered by the same address
+
+| Input    | Desc |
+| -------- | ------- |
+| startIndex  | start index |
+| endIndex | end index    |
+| address    | address of the network we want to query   |
+
+* PermittedNetworkExists
+
+| Input    | Desc |
+| -------- | ------- |
+| id  | id of the network we want to check   |
+
+## Accessible Network Mediator
+
+* CreateAccessibleNetwork
+
+| Input    | Desc |
+| -------- | ------- |
+| networkName  | Name of the Network    |
+| IP | the IP of the permitted network     |
+| address    | the URL of the accessible network.   |
+| companyName    | name of the  company  owning the permitted network |
+
+* RemoveAccessibleNetwork
+
+| Input    | Desc |
+| -------- | ------- |
+| id  | id of the network we want to remove   |
+
+* UpdateAccessibleNetwork
+
+| Input    | Desc |
+| -------- | ------- |
+| id  | id of the network we want to update   |
+| networkName  | Name of the Network    |
+| IP | the IP of the permitted network     |
+| address    | the URL of the accessible network.   |
+| companyName    | name of the  company  owning the permitted network |
+
+* GetAccessibleNetwork
+
+| Input    | Desc |
+| -------- | ------- |
+| id  | id of the network we want to query   |
+
+
+* GetAllAccessibleNetworksByAddress
+
+| Input    | Desc |
+| -------- | ------- |
+| address  | address of the network we want to query   |
+
+* AccessibleNetworkExists
+| Input    | Desc |
+| -------- | ------- |
+| id  | id of the network we want to query   |
+
+## Permitted Method Mediator
+
+## Sample
+
+here is a sample complete sample of getting proper mediator and call an API using it:
+```
+        var mediatorFactory mediator.MediatorFactory
+
+	permittedNetwork, err := mediatorFactory.CreatePermittedNetworkMediator(mediator.HYPERLEDGER_FABRIC_NETWROK_TYPE)
+	if err != nil {
+		panic(err)
+	}
+	permittedNt, err := permittedNetwork.GetAllPermittedNetworksByAddress("localhost")
+
+	for _, v := range permittedNt {
+		println(v.NetworkName)
+	}
+```
+
+
+# Calling services on the other blockchains
