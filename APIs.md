@@ -224,3 +224,39 @@ here is a sample complete sample of getting proper mediator and call an API usin
 
 
 # Calling services on the other blockchains
+
+In order to call services on the other blockchains we can use _mediator.IopMediator_.
+In the code first we define a mediator.IopMediator, and then we call methods.
+
+```
+var iopMediator mediator.IopMediator
+iopMediator.InvokeAccessibleMethod("NetID", "name", "chaincode", "channel", "inputArgs", "output")
+```
+These are the methods that we can have access to:
+
+* GetSelfInformationOnOutsideNetworks
+I f you want to invoke a method, you should first know the methods you have access to. In order to get the list of the methods you have access to, you need to have your information registered on the target network.
+
+| Input    | Desc |
+| -------- | ------- |
+| outsiderNetworkId | Id of the network you want to get service from  |
+| address    | the address of the network. You should send your own address |
+
+* GetAccessibleMethodsList 
+
+| Input    | Desc |
+| -------- | ------- |
+| outsiderNetworkId | Id of the network you want to get service from  |
+| networkId    | your own network Id registered on the target blockchain|
+
+* InvokeAccessibleMethod
+
+| Input    | Desc |
+| -------- | ------- |
+| outsiderNetworkId | Id of the network you want to get service from  |
+| name    | name of the method on the targeted blockchain. It should be the exact of the name on the smart contract  |
+| chaincode    | the name of the chaincode on targeted blockchain|
+| channel    | the name of the channel on targeted blockchain  |
+| inputArgs    | input arguments (here you send the actual value arguments)|
+| output    | output arguments |
+
