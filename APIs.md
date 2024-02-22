@@ -134,7 +134,78 @@ In case of having multiple permitted network registered by the same address
 
 ## Permitted Method Mediator
 
-## Sample
+* AddPermittedMethod
+
+| Input    | Desc |
+| -------- | ------- |
+| permittedNetworkId  | The Id of the network taht hosts the method  |
+| permittedMethodName | name of the method. It should be the exact of the name on the smart contract  |
+| chaincode    | the name of the chaincode  |
+| channel    | the name of the channel|
+| inputArgs    | types of the inputs   |
+| outputArgs    | ntype of the output |
+
+here is a sample of arguments
+
+```
+"Args":[ "PermittedNetwork_koosha-hp.com_1", "AddTwoNumbers","do_addition", "myChannel","[  \"int\", \"int\" ]","int"]}'
+```
+
+* PermittedMethodExists
+
+| Input    | Desc |
+| -------- | ------- |
+| Id  | The Id of the method |
+
+* GetPermittedMethod
+
+| Input    | Desc |
+| -------- | ------- |
+| permittedMethodId  | The Id of the method |
+
+* GetPermittedMethodsByIndexAndNetworkId
+Getting all permitted methods of a network
+
+| Input    | Desc |
+| -------- | ------- |
+| startIndex  | start index |
+| endIndex | end index    |
+| permittedNetworkId    | id of the network we want to query its methods   |
+
+* GetPermittedMethodsByNetworkId
+
+| Input    | Desc |
+| -------- | ------- |
+| permittedMethodId  | The Id of the method |
+
+* RemovePermittedMethod
+
+| Input    | Desc |
+| -------- | ------- |
+| id  | The Id of the method |
+
+* UpdatePermittedMethod
+
+| Input    | Desc |
+| -------- | ------- |
+| id  | The Id of the method |
+| permittedMethodName | name of the method. It should be the exact of the name on the smart contract  |
+| chaincode    | the name of the chaincode  |
+| channel    | the name of the channel|
+| inputArgs    | types of the inputs   |
+| outputArgs    | ntype of the output |
+
+* InvokePermittedMethod
+
+| Input    | Desc |
+| -------- | ------- |
+| name | name of the method. It should be the exact of the name on the smart contract  |
+| chaincode    | the name of the chaincode  |
+| channel    | the name of the channel|
+| inputArgs    | types of the inputs   |
+
+
+## An example
 
 here is a sample complete sample of getting proper mediator and call an API using it:
 ```
