@@ -66,7 +66,7 @@ this command will create a go module for you and the outout is a go.mod file, in
 In order to get the Automated-Gateway module run, add the requirement below to your go mod file.
 
 ```
-require github.com/tcdt-lab/Automated-Gateways/relay v1.0.8
+require github.com/tcdt-lab/Automated-Gateways/relay v1.0.9
 ```
 
 Thereafter, create your main.go file. Copy and paste the codes below:
@@ -81,7 +81,8 @@ import (
 func main() {
 
 	configs.YamlAddress = "[YAML_FILE_ADDRESS]/config.yaml"
-	starter.StartIop()
+	//starter.StartIopServer() use this to start IOP server 
+        // starter.StartIopCLI() use this to start IOP CLI 
 
 }
 ```
@@ -102,7 +103,7 @@ you would be able to see the CLI, and the output would be like image below:
 
 ![Screenshot from 2024-01-24 16-24-44](https://github.com/tcdt-lab/Automated-Gateways/assets/83594673/c37c9374-9bc0-491b-94a3-69119b48495e)
 
-## Cinfiguration yaml file
+## Configuration yaml file
 The config file has two main sections, one for configuration needed for gRPC server and client (as they are dependent on certificate-based authentication). The next section is the configuration needed to connect a library tot he host blockchain network.
 
 ### gRPC Configs
