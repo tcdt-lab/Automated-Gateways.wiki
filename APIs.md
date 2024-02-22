@@ -1,4 +1,4 @@
-In this document you can see how to use the APIs provided by this library.
+In this document you can see how to use the APIs provided by this library. Before reading this we highly recommend you to read [Process Flow](https://github.com/tcdt-lab/Automated-Gateways/wiki/Process-Flow).
 
 # Using APIs
 
@@ -260,3 +260,4 @@ I f you want to invoke a method, you should first know the methods you have acce
 | inputArgs    | input arguments (here you send the actual value arguments)|
 | output    | output arguments |
 
+There are three methods on the IopMediator ,( _ReturnPermittedNetworkInfo, ReturnPermittedMethodList, InvokePermittedMethod _). They are written to be used by the gRPC server. To have these funtionalities we highly recommend you to use PermittedNetworkMediator and PermittedMethodsMediator to have more flexibility.
