@@ -6,10 +6,3 @@ We introduces an innovative automated gateway framework, specifically designed t
 
 Prominently user-friendly, the framework features easily navigable APIs, facilitating seamless blockchain connectivity with minimal coding requirements. This obviates the imperative to construct additional infrastructure elements such as bridges, gateways, or modules. Furthermore, our infrastructure exclusively depends on existing blockchain platforms, precluding any dependencies on external interoperability services.
 
-The objective of this project is to improve the interoperability of different blockchain networks by developing smart contract gateways that can interact with multiple networks. These gateways will automate, trace, and secure the process of calling smart contracts on different blockchains.
-
-To achieve this goal, the project will involve creating smart contract gateways for various blockchain networks, including those using the same platform, as well as gateways to submit transactions to heterogeneous networks. The initial focus will be on developing gateway smart contracts for connecting multiple separate Hyperledger Fabric networks, and the next step will be to create gateways to connect Hyperledger Fabric to other heterogeneous networks, such as Hyperledger Besu.
-
-The project's primary objective is to evaluate system-level and large-scale integrations, which will be accomplished by setting up an extensive network of blockchains using Hyperledger Fabric as the source blockchain and other networks as destination networks.
-
-Overall, the project aims to enhance the efficiency, security, and traceability of cross-blockchain transaction submissions, thereby improving the overall functionality of blockchain technology.
